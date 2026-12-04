@@ -1,0 +1,99 @@
+{
+    "train_records": 79650,
+    "excluded_metadata_cols": [
+        "ClassLabel",
+        "URL",
+        "registrable_domain"
+    ],
+    "non_numeric_cols": [],
+    "constant_cols": [],
+    "usable_numeric_feature_count": 16,
+    "usable_numeric_features": [
+        "url_length",
+        "has_ip_address",
+        "dot_count",
+        "https_flag",
+        "url_entropy",
+        "token_count",
+        "subdomain_count",
+        "query_param_count",
+        "tld_length",
+        "path_length",
+        "has_hyphen_in_domain",
+        "number_of_digits",
+        "tld_popularity",
+        "suspicious_file_extension",
+        "domain_name_length",
+        "percentage_numeric_chars"
+    ],
+    "high_correlation_threshold": 0.9,
+    "high_correlation_pairs": [
+        {
+            "feature_1": "has_ip_address",
+            "feature_2": "percentage_numeric_chars",
+            "abs_correlation": 0.9458
+        }
+    ],
+    "top_15_target_correlations": [
+        {
+            "feature": "https_flag",
+            "corr_with_phishing": -0.9194
+        },
+        {
+            "feature": "token_count",
+            "corr_with_phishing": 0.8379
+        },
+        {
+            "feature": "percentage_numeric_chars",
+            "corr_with_phishing": 0.8295
+        },
+        {
+            "feature": "number_of_digits",
+            "corr_with_phishing": 0.7852
+        },
+        {
+            "feature": "has_ip_address",
+            "corr_with_phishing": 0.7621
+        },
+        {
+            "feature": "dot_count",
+            "corr_with_phishing": 0.7449
+        },
+        {
+            "feature": "tld_length",
+            "corr_with_phishing": 0.6291
+        },
+        {
+            "feature": "tld_popularity",
+            "corr_with_phishing": -0.5618
+        },
+        {
+            "feature": "domain_name_length",
+            "corr_with_phishing": -0.5587
+        },
+        {
+            "feature": "subdomain_count",
+            "corr_with_phishing": 0.5398
+        },
+        {
+            "feature": "path_length",
+            "corr_with_phishing": 0.467
+        },
+        {
+            "feature": "url_length",
+            "corr_with_phishing": 0.3659
+        },
+        {
+            "feature": "suspicious_file_extension",
+            "corr_with_phishing": 0.3235
+        },
+        {
+            "feature": "url_entropy",
+            "corr_with_phishing": 0.2884
+        },
+        {
+            "feature": "has_hyphen_in_domain",
+            "corr_with_phishing": -0.1815
+        }
+    ]
+}

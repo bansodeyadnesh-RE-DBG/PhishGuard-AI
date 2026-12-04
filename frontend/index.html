@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI — URL Threat Scanner</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>PhishGuard AI</h1>
+        <p class="subtitle">Real-time ML phishing detection, risk scoring & lexical explanation engine</p>
+      </div>
+      <div id="api-status" class="status-pill">Checking API...</div>
+    </header>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="single">Single URL Scan</button>
+        <button class="tab" data-tab="batch">Batch Scan</button>
+      </div>
+
+      <div id="tab-single" class="tab-panel active">
+        <form id="single-form" class="input-row">
+          <input
+            id="url-input"
+            type="text"
+            placeholder="Enter a URL to inspect (e.g., https://example.com/login)"
+            required
+          />
+          <button type="submit" id="scan-btn">Scan URL</button>
+        </form>
+        <div class="sample-links">
+          <span>Try sample:</span>
+          <button type="button" class="chip" data-url="https://stackoverflow.com/questions/tagged/python">Legit (StackOverflow)</button>
+          <button type="button" class="chip" data-url="https://secure-paypal-login.verify-account.xyz/webscr/update.php?id=8821">Phish (Lookalike)</button>
+          <button type="button" class="chip" data-url="http://192.168.1.45/bins/payload.exe">Phish (Raw IP)</button>
+        </div>
+      </div>
+
+      <div id="tab-batch" class="tab-panel">
+        <form id="batch-form">
+          <textarea
+            id="batch-input"
+            rows="4"
+            placeholder="Paste one URL per line (max 100)..."
+            required
+          ></textarea>
+          <button type="submit" id="batch-btn">Scan All URLs</button>
+        </form>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+    </section>
+
+    <section id="result-card" class="card hidden">
+      <div class="result-header">
+        <div>
+          <span id="verdict-badge" class="badge">LEGITIMATE</span>
+          <h2 id="result-url" class="result-url"></h2>
+        </div>
+        <div class="score-box">
+          <div id="risk-score" class="score-num">0</div>
+          <div id="risk-level" class="score-label">LOW RISK</div>
+        </div>
+      </div>
+
+      <div class="meter-track">
+        <div id="risk-meter" class="meter-fill"></div>
+      </div>
+
+      <div class="meta-row">
+        <span>Probability: <strong id="result-prob">0.00%</strong></span>
+        <span>Threshold: <strong id="result-thresh">0.52</strong></span>
+        <span>Latency: <strong id="result-latency">0 ms</strong></span>
+      </div>
+
+      <h3>Detection Signals</h3>
+      <ul id="explanations-list" class="signals-list"></ul>
+    </section>
+
+    <section id="batch-result-card" class="card hidden">
+      <div class="section-head">
+        <h2>Batch Results</h2>
+        <span id="batch-summary" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>URL</th>
+              <th>Verdict</th>
+              <th>Risk Score</th>
+              <th>Level</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Recent Scan History</h2>
+        <div class="stats-inline">
+          <span id="stat-total">Total: 0</span>
+          <span id="stat-phish" class="text-danger">Phishing: 0</span>
+          <span id="stat-legit" class="text-safe">Legitimate: 0</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>URL</th>
+              <th>Verdict</th>
+              <th>Risk</th>
+              <th>Scanned (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="4" class="muted">No scans yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

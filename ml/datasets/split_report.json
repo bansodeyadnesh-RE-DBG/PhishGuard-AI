@@ -1,0 +1,36 @@
+{
+    "total_records": 99564,
+    "total_unique_domains": 62078,
+    "random_state": 42,
+    "splits": {
+        "train": {
+            "records": 79650,
+            "unique_domains": 49650,
+            "phishing": 49746,
+            "legitimate": 29904,
+            "phishing_percentage": 62.46,
+            "legitimate_percentage": 37.54
+        },
+        "validation": {
+            "records": 9957,
+            "unique_domains": 6216,
+            "phishing": 6219,
+            "legitimate": 3738,
+            "phishing_percentage": 62.46,
+            "legitimate_percentage": 37.54
+        },
+        "test": {
+            "records": 9957,
+            "unique_domains": 6212,
+            "phishing": 6219,
+            "legitimate": 3738,
+            "phishing_percentage": 62.46,
+            "legitimate_percentage": 37.54
+        }
+    },
+    "domain_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+    }
+}

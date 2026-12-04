@@ -1,0 +1,16 @@
+{
+    "original_rows": 101219,
+    "missing_label_rows_removed": 1,
+    "empty_url_rows_removed": 0,
+    "duplicate_urls_removed": 346,
+    "cleaned_rows": 100872,
+    "total_columns": 18,
+    "duplicate_urls_remaining": 0,
+    "missing_values_remaining": 0,
+    "class_distribution": {
+        "0": 63492,
+        "1": 37380
+    },
+    "negative_subdomain_count": 1308,
+    "zero_domain_name_length": 1300
+}

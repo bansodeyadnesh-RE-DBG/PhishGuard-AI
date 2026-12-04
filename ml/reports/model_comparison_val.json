@@ -1,0 +1,79 @@
+{
+    "random_state": 42,
+    "feature_count": 16,
+    "best_model": "RandomForest",
+    "models": {
+        "LogisticRegression": {
+            "train_time_sec": 0.24,
+            "train_phishing_f1": 0.9978,
+            "validation": {
+                "phishing_precision": 0.999,
+                "phishing_recall": 0.9932,
+                "phishing_f1": 0.9961,
+                "roc_auc": 0.9996,
+                "false_positive_rate": 0.0016,
+                "false_negative_rate": 0.0068,
+                "confusion_matrix": {
+                    "true_legitimate_tn": 3732,
+                    "false_phishing_fp": 6,
+                    "missed_phishing_fn": 42,
+                    "caught_phishing_tp": 6177
+                }
+            }
+        },
+        "DecisionTree": {
+            "train_time_sec": 0.2,
+            "train_phishing_f1": 1.0,
+            "validation": {
+                "phishing_precision": 0.999,
+                "phishing_recall": 0.9982,
+                "phishing_f1": 0.9986,
+                "roc_auc": 0.9983,
+                "false_positive_rate": 0.0016,
+                "false_negative_rate": 0.0018,
+                "confusion_matrix": {
+                    "true_legitimate_tn": 3732,
+                    "false_phishing_fp": 6,
+                    "missed_phishing_fn": 11,
+                    "caught_phishing_tp": 6208
+                }
+            }
+        },
+        "RandomForest": {
+            "train_time_sec": 1.27,
+            "train_phishing_f1": 1.0,
+            "validation": {
+                "phishing_precision": 0.999,
+                "phishing_recall": 0.9995,
+                "phishing_f1": 0.9993,
+                "roc_auc": 1.0,
+                "false_positive_rate": 0.0016,
+                "false_negative_rate": 0.0005,
+                "confusion_matrix": {
+                    "true_legitimate_tn": 3732,
+                    "false_phishing_fp": 6,
+                    "missed_phishing_fn": 3,
+                    "caught_phishing_tp": 6216
+                }
+            }
+        },
+        "GradientBoosting": {
+            "train_time_sec": 7.93,
+            "train_phishing_f1": 0.9997,
+            "validation": {
+                "phishing_precision": 0.9989,
+                "phishing_recall": 0.9997,
+                "phishing_f1": 0.9993,
+                "roc_auc": 1.0,
+                "false_positive_rate": 0.0019,
+                "false_negative_rate": 0.0003,
+                "confusion_matrix": {
+                    "true_legitimate_tn": 3731,
+                    "false_phishing_fp": 7,
+                    "missed_phishing_fn": 2,
+                    "caught_phishing_tp": 6217
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw & intermediate datasets (download from Mendeley Data)
+ml/datasets/*.csv
+
+# Local runtime database & env secrets
+backend/*.db
+.env
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

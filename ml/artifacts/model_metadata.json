@@ -1,0 +1,82 @@
+{
+    "model_name": "HistGB_debiased",
+    "feature_names": [
+        "url_length",
+        "hostname_length",
+        "domain_name_length",
+        "tld_length",
+        "path_length",
+        "query_length",
+        "dot_count",
+        "hyphen_count",
+        "underscore_count",
+        "slash_count",
+        "question_mark_count",
+        "equal_count",
+        "at_symbol_count",
+        "digit_count",
+        "digit_ratio",
+        "hostname_digit_count",
+        "hostname_digit_ratio",
+        "subdomain_count",
+        "path_depth",
+        "query_param_count",
+        "url_entropy",
+        "hostname_entropy",
+        "has_ip_address",
+        "has_hyphen_in_domain",
+        "has_suspicious_tld",
+        "suspicious_keyword_count",
+        "has_suspicious_extension",
+        "has_double_slash_in_path"
+    ],
+    "feature_count": 28,
+    "phishing_probability_threshold": 0.36,
+    "label_mapping": {
+        "0": "phishing",
+        "1": "legitimate"
+    },
+    "scheme_feature_excluded": true,
+    "debiased_training": {
+        "capped_ip_phish": 4000,
+        "augmented_legit_rows": 14799
+    },
+    "test_metrics": {
+        "full_test": {
+            "records": 9957,
+            "phishing_count": 6219,
+            "legit_count": 3738,
+            "threshold": 0.36,
+            "precision": 0.9992,
+            "recall": 0.999,
+            "f1": 0.9991,
+            "roc_auc": 1.0,
+            "fpr": 0.0013,
+            "fnr": 0.001
+        },
+        "https_only_test": {
+            "records": 3879,
+            "phishing_count": 141,
+            "legit_count": 3738,
+            "threshold": 0.36,
+            "precision": 0.9655,
+            "recall": 0.9929,
+            "f1": 0.979,
+            "roc_auc": 0.9999,
+            "fpr": 0.0013,
+            "fnr": 0.0071
+        },
+        "non_ip_test": {
+            "records": 5107,
+            "phishing_count": 1369,
+            "legit_count": 3738,
+            "threshold": 0.36,
+            "precision": 0.9963,
+            "recall": 0.9956,
+            "f1": 0.996,
+            "roc_auc": 1.0,
+            "fpr": 0.0013,
+            "fnr": 0.0044
+        }
+    }
+}

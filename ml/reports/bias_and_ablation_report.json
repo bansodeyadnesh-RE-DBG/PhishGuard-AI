@@ -1,0 +1,204 @@
+{
+    "feature_profiles": {
+        "url_length": {
+            "min": 15.0,
+            "median": 31.0,
+            "max": 229.0,
+            "nunique": 177
+        },
+        "has_ip_address": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.0,
+            "nunique": 2
+        },
+        "dot_count": {
+            "min": 1.0,
+            "median": 3.0,
+            "max": 9.0,
+            "nunique": 9
+        },
+        "https_flag": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.0,
+            "nunique": 2
+        },
+        "url_entropy": {
+            "min": 2.6105,
+            "median": 3.9306,
+            "max": 5.4879,
+            "nunique": 9923
+        },
+        "token_count": {
+            "min": 4.0,
+            "median": 7.0,
+            "max": 20.0,
+            "nunique": 17
+        },
+        "subdomain_count": {
+            "min": 0.0,
+            "median": 2.0,
+            "max": 5.0,
+            "nunique": 6
+        },
+        "query_param_count": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 4.0,
+            "nunique": 4
+        },
+        "tld_length": {
+            "min": 1.0,
+            "median": 3.0,
+            "max": 10.0,
+            "nunique": 10
+        },
+        "path_length": {
+            "min": 0.0,
+            "median": 2.0,
+            "max": 183.0,
+            "nunique": 145
+        },
+        "has_hyphen_in_domain": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.0,
+            "nunique": 2
+        },
+        "number_of_digits": {
+            "min": 0.0,
+            "median": 10.0,
+            "max": 103.0,
+            "nunique": 81
+        },
+        "tld_popularity": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.0,
+            "nunique": 2
+        },
+        "suspicious_file_extension": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.0,
+            "nunique": 2
+        },
+        "domain_name_length": {
+            "min": 1.0,
+            "median": 3.0,
+            "max": 36.0,
+            "nunique": 35
+        },
+        "percentage_numeric_chars": {
+            "min": 0.0,
+            "median": 20.8333,
+            "max": 65.9574,
+            "nunique": 1159
+        }
+    },
+    "rf_feature_importances": [
+        {
+            "feature": "path_length",
+            "importance": 0.337047
+        },
+        {
+            "feature": "token_count",
+            "importance": 0.171429
+        },
+        {
+            "feature": "percentage_numeric_chars",
+            "importance": 0.14529
+        },
+        {
+            "feature": "number_of_digits",
+            "importance": 0.136449
+        },
+        {
+            "feature": "https_flag",
+            "importance": 0.078178
+        },
+        {
+            "feature": "dot_count",
+            "importance": 0.040565
+        },
+        {
+            "feature": "subdomain_count",
+            "importance": 0.025659
+        },
+        {
+            "feature": "has_ip_address",
+            "importance": 0.021031
+        },
+        {
+            "feature": "tld_length",
+            "importance": 0.020383
+        },
+        {
+            "feature": "url_length",
+            "importance": 0.009454
+        },
+        {
+            "feature": "domain_name_length",
+            "importance": 0.006616
+        },
+        {
+            "feature": "suspicious_file_extension",
+            "importance": 0.004162
+        },
+        {
+            "feature": "url_entropy",
+            "importance": 0.002598
+        },
+        {
+            "feature": "tld_popularity",
+            "importance": 0.000904
+        },
+        {
+            "feature": "has_hyphen_in_domain",
+            "importance": 0.000173
+        },
+        {
+            "feature": "query_param_count",
+            "importance": 6.3e-05
+        }
+    ],
+    "ablation_results": {
+        "all_features_on_full_val": {
+            "records": 9957,
+            "phishing_count": 6219,
+            "legit_count": 3738,
+            "precision": 0.999,
+            "recall": 0.9995,
+            "f1": 0.9993,
+            "roc_auc": 1.0
+        },
+        "no_https_flag_on_full_val": {
+            "records": 9957,
+            "phishing_count": 6219,
+            "legit_count": 3738,
+            "precision": 0.9989,
+            "recall": 0.9974,
+            "f1": 0.9981,
+            "roc_auc": 1.0
+        },
+        "all_features_on_https_only_val": {
+            "records": 3917,
+            "phishing_count": 179,
+            "legit_count": 3738,
+            "precision": 0.9672,
+            "recall": 0.9888,
+            "f1": 0.9779,
+            "roc_auc": 0.9999
+        },
+        "no_https_flag_on_https_only_val": {
+            "records": 3917,
+            "phishing_count": 179,
+            "legit_count": 3738,
+            "precision": 0.9622,
+            "recall": 0.9944,
+            "f1": 0.978,
+            "roc_auc": 0.9997
+        }
+    }
+}

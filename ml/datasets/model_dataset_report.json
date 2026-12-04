@@ -1,0 +1,15 @@
+{
+    "original_cleaned_records": 100872,
+    "excluded_anomaly_records": 1308,
+    "model_ready_records": 99564,
+    "excluded_phishing_records": 1308,
+    "excluded_legitimate_records": 0,
+    "remaining_phishing_records": 62184,
+    "remaining_legitimate_records": 37380,
+    "missing_values_remaining": 0,
+    "duplicate_urls_remaining": 0,
+    "class_distribution": {
+        "0": 62184,
+        "1": 37380
+    }
+}
