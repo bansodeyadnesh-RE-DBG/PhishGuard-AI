@@ -2,7 +2,7 @@
 
 An end-to-end machine learning phishing URL detection platform combining a **debiased 28-feature lexical classifier** with an offline **Tranco Top-10K domain reputation guardrail**, served via FastAPI, SQLite, and a live web dashboard.
 
-**Live Demo:** [https://phishguard-ai-lwww.onrender.com](https://phishguard-ai-lwww.onrender.com)  
+**Live Demo:** [https://phishguard-ai-1-udiw.onrender.com/](https://phishguard-ai-1-udiw.onrender.com/)  
 *(Hosted on Render's free tier — the first request after 15 minutes of inactivity may take ~45 seconds to wake the server.)*
 
 ---
