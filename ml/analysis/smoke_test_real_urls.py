@@ -13,6 +13,9 @@ TRAIN_PATH = BASE_DIR / "ml" / "datasets" / "train.csv"
 
 REAL_WORLD_URLS = [
     # Legitimate URLs (diverse patterns: root, subdomains, digits, paths, queries)
+    ("LEGIT", "https://gist.github.com/demersdesigns/4442cd84c1cc6c5ccda9b19eac1ba52b"),
+    ("LEGIT", "https://example.github.io/README.md"),
+    ("LEGIT", "https://example.com:8000/search?q=tabby"),
     ("LEGIT", "https://stackoverflow.com/questions/tagged/python"),
     ("LEGIT", "https://docs.python.org/3/library/sqlite3.html"),
     ("LEGIT", "https://github.com/fastapi/fastapi"),

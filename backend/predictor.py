@@ -2,10 +2,12 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Set
+from urllib.parse import urlsplit
 
 import joblib
 import pandas as pd
+from tldextract import TLDExtract
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 if str(BASE_DIR) not in sys.path:
@@ -16,6 +18,30 @@ from ml.features.url_extractor import FEATURE_NAMES, extract_url_features
 ARTIFACTS_DIR = BASE_DIR / "ml" / "artifacts"
 MODEL_PATH = ARTIFACTS_DIR / "phishguard_model.joblib"
 META_PATH = ARTIFACTS_DIR / "model_metadata.json"
+TRANCO_PATH = ARTIFACTS_DIR / "tranco_top10k.txt"
+
+_TLD_EXTRACTOR = TLDExtract(suffix_list_urls=())
+
+SHARED_HOSTING_DOMAINS = {
+    "godaddysites.com", "blogspot.com", "wordpress.com", "wixsite.com",
+    "weebly.com", "firebaseapp.com", "web.app", "herokuapp.com",
+    "netlify.app", "vercel.app", "pages.dev", "000webhostapp.com",
+    "glitch.me", "repl.co", "ngrok.io", "trycloudflare.com",
+    "duckdns.org", "ddns.net", "serveo.net", "azurewebsites.net",
+    "appspot.com", "workers.dev", "bit.ly", "tinyurl.com", "t.co",
+}
+
+
+def _extract_registrable_root(url: str) -> str:
+    candidate = url.strip()
+    candidate = candidate if "://" in candidate else "http://" + candidate
+    hostname = (urlsplit(candidate).hostname or "").lower().rstrip(".")
+    if not hostname:
+        return ""
+    ext = _TLD_EXTRACTOR(hostname)
+    if ext.domain and ext.suffix:
+        return f"{ext.domain}.{ext.suffix}"
+    return hostname
 
 
 def _risk_level_from_score(score: int) -> str:
@@ -28,8 +54,20 @@ def _risk_level_from_score(score: int) -> str:
     return "LOW"
 
 
-def _build_explanations(url: str, features: Dict[str, float | int]) -> List[Dict]:
+def _build_explanations(
+    url: str,
+    features: Dict[str, float | int],
+    trusted_root: str | None = None,
+) -> List[Dict]:
     signals: List[Dict] = []
+
+    if trusted_root:
+        signals.append({
+            "feature": "domain_reputation",
+            "value": 1,
+            "severity": "low",
+            "reason": f"Registrable domain '{trusted_root}' is verified in the Tranco Top-10K reputation list.",
+        })
 
     if features["has_ip_address"] == 1:
         signals.append({
@@ -86,7 +124,7 @@ def _build_explanations(url: str, features: Dict[str, float | int]) -> List[Dict
             "reason": f"Deep subdomain chain ({features['subdomain_count']} subdomains) often used to mimic trusted brands.",
         })
 
-    if features["has_hyphen_in_domain"] == 1:
+    if features["has_hyphen_in_domain"] == 1 and not trusted_root:
         signals.append({
             "feature": "has_hyphen_in_domain",
             "value": 1,
@@ -94,7 +132,7 @@ def _build_explanations(url: str, features: Dict[str, float | int]) -> List[Dict
             "reason": "Hyphenated domain/subdomain pattern commonly seen in lookalike domains.",
         })
 
-    if features["url_length"] >= 75:
+    if features["url_length"] >= 75 and not trusted_root:
         signals.append({
             "feature": "url_length",
             "value": features["url_length"],
@@ -102,7 +140,7 @@ def _build_explanations(url: str, features: Dict[str, float | int]) -> List[Dict
             "reason": f"Unusually long URL ({features['url_length']} characters), often used to hide malicious paths.",
         })
 
-    if features["digit_ratio"] >= 0.20:
+    if features["digit_ratio"] >= 0.20 and not trusted_root:
         signals.append({
             "feature": "digit_ratio",
             "value": round(float(features["digit_ratio"]), 4),
@@ -138,14 +176,21 @@ def _build_explanations(url: str, features: Dict[str, float | int]) -> List[Dict
 
 
 class PhishGuardPredictor:
-    def __init__(self, model_path: Path = MODEL_PATH, meta_path: Path = META_PATH):
+    def __init__(
+        self,
+        model_path: Path = MODEL_PATH,
+        meta_path: Path = META_PATH,
+        tranco_path: Path = TRANCO_PATH,
+    ):
         self.model_path = Path(model_path)
         self.meta_path = Path(meta_path)
+        self.tranco_path = Path(tranco_path)
         self.model = None
         self.metadata: Dict = {}
         self.feature_names: List[str] = FEATURE_NAMES
-        self.threshold: float = 0.52
+        self.threshold: float = 0.36
         self.phish_class_index: int = 0
+        self.trusted_domains: Set[str] = set()
 
     def load(self) -> None:
         if not self.model_path.exists():
@@ -157,7 +202,14 @@ class PhishGuardPredictor:
             with open(self.meta_path, "r", encoding="utf-8") as f:
                 self.metadata = json.load(f)
             self.feature_names = self.metadata.get("feature_names", FEATURE_NAMES)
-            self.threshold = float(self.metadata.get("phishing_probability_threshold", 0.52))
+            self.threshold = float(self.metadata.get("phishing_probability_threshold", 0.36))
+
+        if self.tranco_path.exists():
+            self.trusted_domains = {
+                line.strip().lower()
+                for line in self.tranco_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
 
     @property
     def is_loaded(self) -> bool:
@@ -171,11 +223,31 @@ class PhishGuardPredictor:
         features = extract_url_features(url)
         row_df = pd.DataFrame([features], columns=self.feature_names)
 
-        phish_prob = float(self.model.predict_proba(row_df)[0, self.phish_class_index])
+        raw_prob = float(self.model.predict_proba(row_df)[0, self.phish_class_index])
+
+        # Layer 2: Tranco domain reputation check (never overrides hard malicious indicators)
+        root_domain = _extract_registrable_root(url)
+        has_hard_red_flag = (
+            features["has_ip_address"] == 1
+            or features["at_symbol_count"] > 0
+            or features["has_suspicious_extension"] == 1
+        )
+        is_trusted_root = (
+            bool(root_domain)
+            and root_domain in self.trusted_domains
+            and root_domain not in SHARED_HOSTING_DOMAINS
+            and not has_hard_red_flag
+        )
+
+        # Dampen lexical false positives on verified Tranco root domains
+        phish_prob = raw_prob * 0.10 if is_trusted_root else raw_prob
+
         verdict = "phishing" if phish_prob >= self.threshold else "legitimate"
         risk_score = int(round(phish_prob * 100))
         risk_level = _risk_level_from_score(risk_score)
-        explanations = _build_explanations(url, features)
+        explanations = _build_explanations(
+            url, features, trusted_root=root_domain if is_trusted_root else None
+        )
         latency_ms = round((time.perf_counter() - start) * 1000, 2)
 
         return {
